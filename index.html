@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VGD Connect — Digital Asset Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: { 400: '#FACC15', 500: '#EAB308', 600: '#CA8A04' },
+                        darkbg: '#080B10',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #080B10; font-family: system-ui, -apple-system, sans-serif; color: #F3F4F6; overflow-x: hidden; }
+        
+        /* Glassmorphism Effect */
+        .glass { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .glass-card { background: rgba(20, 29, 47, 0.5); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s ease; }
+        .glass-card:hover { border-color: rgba(250, 204, 21, 0.5); transform: translateY(-5px); box-shadow: 0 10px 30px -10px rgba(234, 179, 8, 0.25); }
+
+        /* Color Gradients */
+        .gold-gradient { background: linear-gradient(135deg, #FFE259 0%, #FFA751 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn-gradient { background: linear-gradient(135deg, #FACC15 0%, #CA8A04 100%); color: #000; font-weight: 700; }
+        .btn-gradient:hover { opacity: 0.9; transform: scale(1.02); }
+
+        /* Animated Background Orbs */
+        .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.35; z-index: -1; animation: float 10s infinite alternate ease-in-out; }
+        .orb-1 { width: 300px; height: 300px; background: #eab308; top: 5%; left: 10%; }
+        .orb-2 { width: 350px; height: 350px; background: #3b82f6; top: 30%; right: 5%; animation-delay: -3s; }
+        .orb-3 { width: 300px; height: 300px; background: #a855f7; bottom: 15%; left: 20%; animation-delay: -6s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(30px) rotate(15deg); }
+        }
+
+        /* Animated Logo Pulse */
+        .logo-glow { filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.6)); animation: pulseGlow 2.5s infinite alternate; }
+        @keyframes pulseGlow {
+            0% { filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.4)); }
+            100% { filter: drop-shadow(0 0 15px rgba(250, 204, 21, 0.9)); }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Floating Background Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-gray-800/80">
+        <div class="max-w-7xl mx-auto px-6 py-3.5 flex justify-between items-center">
+            
+            <!-- Animated SVG Logo & Brand Name -->
+            <a href="#" class="flex items-center gap-3 group">
+                <svg class="w-9 h-9 logo-glow" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" stroke="url(#paint0_linear)" stroke-width="6"/>
+                    <path d="M30 35L50 65L70 35" stroke="#FACC15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="50" cy="65" r="5" fill="#3B82F6"/>
+                    <circle cx="30" cy="35" r="4" fill="#A855F7"/>
+                    <circle cx="70" cy="35" r="4" fill="#FACC15"/>
+                    <defs>
+                        <linearGradient id="paint0_linear" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FACC15"/>
+                            <stop offset="0.5" stop-color="#3B82F6"/>
+                            <stop offset="1" stop-color="#A855F7"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="text-2xl font-black tracking-wider text-white">VGD <span class="gold-gradient">CONNECT</span></span>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="hidden md:flex space-x-8 text-sm font-semibold text-gray-300">
+                <a href="#calculator" class="hover:text-gold-400 transition">Valuation</a>
+                <a href="#listings" class="hover:text-gold-400 transition">Marketplace</a>
+            </div>
+            
+            <a href="#calculator" class="btn-gradient px-5 py-2.5 rounded-xl text-sm transition shadow-lg shadow-gold-500/20">Get Valuation</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-36 pb-16 px-6 max-w-7xl mx-auto text-center relative">
+        <span class="text-xs font-bold tracking-widest text-gold-400 bg-gold-400/10 px-4 py-1.5 rounded-full border border-gold-400/30 uppercase">
+            ⚡ Premier Digital Asset Network
+        </span>
+        
+        <h1 class="text-4xl md:text-6xl font-black mt-6 leading-tight">
+            Buy & Sell Digital Assets With <br><span class="gold-gradient">VGD Connect</span>
+        </h1>
+        <p class="text-gray-400 max-w-2xl mx-auto mt-4 text-base md:text-lg">
+            Connecting agency owners, creators, and investors for secure website sales, virtual property trading, and fast payouts.
+        </p>
+        
+        <div class="mt-8 flex justify-center gap-4">
+            <a href="#calculator" class="btn-gradient px-8 py-3.5 rounded-xl text-base shadow-lg shadow-gold-500/20">Value Your Site</a>
+            <a href="#listings" class="glass px-8 py-3.5 rounded-xl text-base hover:border-gold-400/40 transition">Browse Assets</a>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 text-left">
+            <div class="glass-card p-6 rounded-2xl">
+                <p class="text-3xl font-extrabold gold-gradient">$12M+</p>
+                <p class="text-xs text-gray-400 mt-1 font-medium">Volume Processed</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl">
+                <p class="text-3xl font-extrabold gold-gradient">98.4%</p>
+                <p class="text-xs text-gray-400 mt-1 font-medium">Closing Success</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl">
+                <p class="text-3xl font-extrabold gold-gradient">32x</p>
+                <p class="text-xs text-gray-400 mt-1 font-medium">Average Multiple</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl">
+                <p class="text-3xl font-extrabold gold-gradient">14 Days</p>
+                <p class="text-xs text-gray-400 mt-1 font-medium">Average Turnaround</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Valuation Estimator -->
+    <section id="calculator" class="py-12 px-6 max-w-4xl mx-auto">
+        <div class="glass p-8 md:p-10 rounded-3xl border border-gray-700/50 shadow-2xl">
+            <h2 class="text-2xl md:text-3xl font-bold text-center">Instant Valuation Calculator</h2>
+            <p class="text-gray-400 text-center text-sm mt-2 mb-8">Enter your monthly revenue to calculate market valuation.</p>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium mb-2 text-gray-300">Average Monthly Net Profit ($)</label>
+                    <input type="number" id="profitInput" value="3500" class="w-full bg-slate-900/90 border border-gray-700 rounded-xl px-4 py-3.5 focus:outline-none focus:border-gold-400 text-white font-semibold">
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <div class="bg-slate-900/60 border border-gray-800 p-5 rounded-2xl text-center">
+                        <p class="text-xs text-gray-400 font-medium">Market Multiple</p>
+                        <p class="text-2xl font-bold text-gray-200 mt-1">28x – 36x</p>
+                    </div>
+                    <div class="bg-slate-900/60 border border-gold-500/40 p-5 rounded-2xl text-center">
+                        <p class="text-xs text-gray-400 font-medium">Estimated Value</p>
+                        <p id="valuationResult" class="text-3xl font-extrabold gold-gradient mt-1">$112,000</p>
+                    </div>
+                </div>
+                
+                <button class="w-full btn-gradient py-4 rounded-xl text-center text-base mt-2 shadow-lg shadow-gold-500/20">List Asset With VGD Connect</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Marketplace -->
+    <section id="listings" class="py-16 px-6 max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold mb-8">Hot Opportunities</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="glass-card p-6 rounded-2xl">
+                <span class="text-xs font-semibold bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full border border-emerald-500/20">SaaS / SaaS Application</span>
+                <h3 class="text-lg font-bold mt-4">AI Content Platform</h3>
+                <p class="text-sm text-gray-400 mt-1">$4,200 MRR | High Margin</p>
+                <div class="border-t border-gray-800 my-4"></div>
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-xs text-gray-500">Asking Price</p>
+                        <p class="text-xl font-bold text-white">$135,000</p>
+                    </div>
+                    <button class="glass px-4 py-2 rounded-lg text-xs hover:border-gold-400">Inquire</button>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl">
+                <span class="text-xs font-semibold bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full border border-blue-500/20">E-Commerce Brand</span>
+                <h3 class="text-lg font-bold mt-4">Digital Product Store</h3>
+                <p class="text-sm text-gray-400 mt-1">$12,800 MRR | Verified</p>
+                <div class="border-t border-gray-800 my-4"></div>
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-xs text-gray-500">Asking Price</p>
+                        <p class="text-xl font-bold text-white">$340,000</p>
+                    </div>
+                    <button class="glass px-4 py-2 rounded-lg text-xs hover:border-gold-400">Inquire</button>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl">
+                <span class="text-xs font-semibold bg-purple-500/10 text-purple-400 px-3 py-1 rounded-full border border-purple-500/20">Media Network</span>
+                <h3 class="text-lg font-bold mt-4">Streaming Portal</h3>
+                <p class="text-sm text-gray-400 mt-1">$2,100 MRR | Organic Traffic</p>
+                <div class="border-t border-gray-800 my-4"></div>
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-xs text-gray-500">Asking Price</p>
+                        <p class="text-xl font-bold text-white">$62,000</p>
+                    </div>
+                    <button class="glass px-4 py-2 rounded-lg text-xs hover:border-gold-400">Inquire</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 mt-20 py-8 text-center text-xs text-gray-500">
+        <p>© 2026 VGD Connect Network. All rights reserved.</p>
+    </footer>
+
+    <!-- Valuation Logic -->
+    <script>
+        const profitInput = document.getElementById('profitInput');
+        const valuationResult = document.getElementById('valuationResult');
+
+        profitInput.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value) || 0;
+            const estimatedValuation = val * 32;
+            valuationResult.textContent = '$' + estimatedValuation.toLocaleString();
+        });
+    </script>
+</body>
+</html>
